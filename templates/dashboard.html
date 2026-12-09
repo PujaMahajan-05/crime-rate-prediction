@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crime Rate Prediction</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a, #020617);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #fff;
+        }
+
+        header {
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        header h1 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 2.7rem;
+            font-weight: 700;
+            color: #e2e8f0;
+            margin-bottom: 6px;
+        }
+
+        header h2 {
+            font-size: 1rem;
+            font-weight: 300;
+            color: #cbd5e1;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        section {
+            background-color: #1e293b;
+            padding: 40px 35px; /* further increased padding */
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+            width: 95%;
+            max-width: 650px; /* increased max width */
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        td.label {
+            font-weight: 600;
+            padding: 12px 8px; /* increased padding */
+            color: #cbd5e1;
+        }
+
+        td.sel {
+            padding: 12px 8px; /* increased padding */
+        }
+
+        select, .result {
+            width: 100%;
+            padding: 12px; /* increased padding */
+            border-radius: 8px;
+            border: none;
+            background-color: #f1f5f9;
+            color: #111;
+            font-weight: 500;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px; /* larger button */
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #1e40af, #2563eb);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-top: 12px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.5);
+        }
+
+        footer {
+            text-align: center;
+            padding: 12px 0;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 480px) {
+            header h1 { font-size: 2.2rem; }
+            .btn { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Crime Rate Predictor</h1>
+    <h2>Enter details to predict crime trends</h2>
+</header>
+
+<section>
+    <form action="/predict" method="POST">
+        <table>
+            <tr>
+                <td class="label">Select City</td>
+                <td class="sel">
+                    <select name="city">
+                        <option value="0">Ahmedabad</option>
+                        <option value="1">Bengaluru</option>
+                        <option value="2">Chennai</option>
+                        <option value="3">Coimbatore</option>
+                        <option value="4">Delhi</option>
+                        <option value="5">Ghaziabad</option>
+                        <option value="6">Hyderabad</option>
+                        <option value="7">Indore</option>
+                        <option value="8">Jaipur</option>
+                        <option value="9">Kanpur</option>
+                        <option value="10">Kochi</option>
+                        <option value="11">Kolkata</option>
+                        <option value="12">Kozhikode</option>
+                        <option value="13">Lucknow</option>
+                        <option value="14">Mumbai</option>
+                        <option value="15">Nagpur</option>
+                        <option value="16">Patna</option>
+                        <option value="17">Pune</option>
+                        <option value="18">Surat</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td class="label">Select Crime Type</td>
+                <td class="sel">
+                    <select name="crime">
+                        <option value="9">Murder</option>
+                        <option value="8">Kidnapping</option>
+                        <option value="7">Economic Offences</option>
+                        <option value="6">Cyber Crimes</option>
+                        <option value="5">Crime against Women</option>
+                        <option value="4">Crime against Children</option>
+                        <option value="3">Crime against Senior Citizen</option>
+                        <option value="2">Crime against ST</option>
+                        <option value="1">Crime against SC</option>
+                        <option value="0">Crime by Juveniles</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td class="label">Select Year</td>
+                <td class="sel">
+                    <select name="year" id="year-dropdown"></select>
+                </td>
+            </tr>
+        </table>
+
+        <button type="submit" class="btn">Predict Crime Rate</button>
+    </form>
+</section>
+
+<script>
+    const yearDropdown = document.getElementById('year-dropdown');
+    for(let y=2001; y<=2050; y++){
+        const option = document.createElement('option');
+        option.value = y;
+        option.text = y;
+        yearDropdown.appendChild(option);
+    }
+</script>
+
+</body>
+</html>

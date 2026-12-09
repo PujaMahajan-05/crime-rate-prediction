@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crime Rate Prediction Result</title>
+    <link rel="icon" href="static/images/favicon.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #0f172a;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header {
+            text-align: center;
+            padding: 15px 10px;
+        }
+        header h1 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #e2e8f0;
+            margin-bottom: 10px;
+        }
+        section {
+            background-color: #1e293b;
+            padding: 20px;
+            margin: 5px 0 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            width: 90%;
+            max-width: 550px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+        td.label {
+            font-weight: 600;
+            padding: 8px 5px;
+            color: #cbd5e1;
+        }
+        td.sel {
+            padding: 8px 5px;
+        }
+        select, .result {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: none;
+            background-color: #f1f5f9;
+            color: #111;
+            font-weight: 500;
+        }
+        .result {
+            text-align: center;
+            background-color: #e2e8f0;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        footer {
+            text-align: center;
+            padding: 12px 0;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+        @media(max-width:480px){
+            header h1{font-size:2rem;}
+            .btn{font-size:0.9rem;}
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Crime Rate Predictor</h1>
+</header>
+
+<section>
+    <table>
+        <tr>
+            <td class="label">Selected City</td>
+            <td class="sel"><select><option>{{city_name}}</option></select></td>
+        </tr>
+        <tr>
+            <td class="label">Crime Type</td>
+            <td class="sel"><select><option>{{crime_type}}</option></select></td>
+        </tr>
+        <tr>
+            <td class="label">Year</td>
+            <td class="sel"><select><option>{{year}}</option></select></td>
+        </tr>
+    </table>
+
+    <table>
+        <tr>
+            <td class="label">Prediction</td>
+            <td class="sel"><div class="result">{{crime_status}}</div></td>
+        </tr>
+        <tr>
+            <td class="label">Estimated Crime Rate</td>
+            <td class="sel"><div class="result">{{crime_rate}}</div></td>
+        </tr>
+        <tr>
+            <td class="label">Estimated Number of Cases</td>
+            <td class="sel"><div class="result">{{cases}}</div></td>
+        </tr>
+        <tr>
+            <td class="label">Population (in Lakhs)</td>
+            <td class="sel"><div class="result">{{population}}</div></td>
+        </tr>
+    </table>
+
+    <a href="/">
+        <button class="btn">Check Another Prediction</button>
+    </a>
+</section>
+<script src="static/main.js"></script>
+</body>
+</html>
